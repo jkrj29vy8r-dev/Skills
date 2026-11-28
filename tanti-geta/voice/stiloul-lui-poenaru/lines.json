@@ -1,0 +1,166 @@
+{
+ "voice": "Elena",
+ "engine": "Higgsfield text2speech_v2 / ElevenLabs",
+ "voice_id": "ca83ca7f-c186-493d-bd69-0d765fa861b2",
+ "generated": "2026-11-28",
+ "method": "o singură bucată (bucati/bucata-0.mp3), redată continuu; granițele din render/align-voice.py",
+ "lines": [
+  {
+   "i": 0,
+   "text": "Un român a patentat un stilou la Paris.",
+   "say": "Un român a patentat un stilou la Paris.",
+   "expr": "socata",
+   "file": "line-00.mp3"
+  },
+  {
+   "i": 1,
+   "text": "În 1827. Cu peste 60 de ani înainte de Turnul Eiffel.",
+   "say": "În anul o mie opt sute douăzeci și șapte. Cu peste șaizeci de ani înainte de Turnul Eiffel.",
+   "expr": "banuitoare",
+   "file": "line-01.mp3"
+  },
+  {
+   "i": 2,
+   "text": "Sunt Tanti Geta, și azi bârfim… papetărie.",
+   "say": "Sunt Tanti Geta, și azi bârfim... papetărie.",
+   "expr": "vesela",
+   "file": "line-02.mp3"
+  },
+  {
+   "i": 3,
+   "text": "Petrache Poenaru. Născut în 1799, într-un sat din Vâlcea.",
+   "say": "Petrache Poenaru. Născut în anul o mie șapte sute nouăzeci și nouă, într-un sat din Vâlcea.",
+   "expr": "explica",
+   "file": "line-03.mp3"
+  },
+  {
+   "i": 4,
+   "text": "La 22 de ani e secretarul lui Tudor Vladimirescu. În plină revoluție!",
+   "say": "La douăzeci și doi de ani e secretarul lui Tudor Vladimirescu. În plină revoluție!",
+   "expr": "socata",
+   "file": "line-04.mp3"
+  },
+  {
+   "i": 5,
+   "text": "Apoi pleacă la studii: Viena, apoi Paris.",
+   "say": "Apoi pleacă la studii: Viena, apoi Paris.",
+   "expr": "explica",
+   "file": "line-05.mp3"
+  },
+  {
+   "i": 6,
+   "text": "Pe vremea aia scriai cu pana: o înmuiai în călimară… la fiecare două cuvinte.",
+   "say": "Pe vremea aia scriai cu pana: o înmuiai în călimară... la fiecare două cuvinte.",
+   "expr": "suparata",
+   "file": "line-06.mp3"
+  },
+  {
+   "i": 7,
+   "text": "Poenaru face o pană care își ia cerneala singură.",
+   "say": "Poenaru face o pană care își ia cerneala singură.",
+   "expr": "mirata",
+   "file": "line-07.mp3"
+  },
+  {
+   "i": 8,
+   "text": "Corpul era făcut dintr-o pană mare de lebădă, plină cu cerneală.",
+   "say": "Corpul era făcut dintr-o pană mare de lebădă, plină cu cerneală.",
+   "expr": "explica",
+   "file": "line-08.mp3"
+  },
+  {
+   "i": 9,
+   "text": "25 mai 1827: primește brevet de la francezi.",
+   "say": "Pe douăzeci și cinci mai, o mie opt sute douăzeci și șapte: primește brevet de la francezi.",
+   "expr": "socata",
+   "file": "line-09.mp3"
+  },
+  {
+   "i": 10,
+   "text": "Numele oficial: „Condeiul portăreț fără sfârșit, alimentându-se însuși cu cerneală.”",
+   "say": "Numele oficial: Condeiul portăreț fără sfârșit, alimentându-se însuși cu cerneală.",
+   "expr": "explica",
+   "file": "line-10.mp3"
+  },
+  {
+   "i": 11,
+   "text": "Mai scurt nu se putea.",
+   "say": "Mai scurt nu se putea.",
+   "expr": "rade",
+   "file": "line-11.mp3"
+  },
+  {
+   "i": 12,
+   "text": "E și primul român care a mers cu trenul.",
+   "say": "E și primul român care a mers cu trenul.",
+   "expr": "mirata",
+   "file": "line-12.mp3"
+  },
+  {
+   "i": 13,
+   "text": "Iar acasă pune pe picioare școli prin toată țara.",
+   "say": "Iar acasă pune pe picioare școli prin toată țara.",
+   "expr": "explica",
+   "file": "line-13.mp3"
+  },
+  {
+   "i": 14,
+   "text": "Doar că stiloul lui n-a fost produs niciodată în serie.",
+   "say": "Doar că stiloul lui n-a fost produs niciodată în serie.",
+   "expr": "umeri",
+   "file": "line-14.mp3"
+  },
+  {
+   "i": 15,
+   "text": "Și azi? Toată lumea scrie pe telefon.",
+   "say": "Și azi? Toată lumea scrie pe telefon.",
+   "expr": "rade",
+   "file": "line-15.mp3"
+  },
+  {
+   "i": 16,
+   "text": "Iar la Poștă, pixul e tot legat cu sfoară… și nu scrie.",
+   "say": "Iar la Poștă, pixul e tot legat cu sfoară... și nu scrie.",
+   "expr": "rade",
+   "file": "line-16.mp3"
+  },
+  {
+   "i": 17,
+   "text": "Eu sunt Tanti Geta.",
+   "say": "Eu sunt Tanti Geta.",
+   "expr": "explica",
+   "file": "line-17.mp3"
+  },
+  {
+   "i": 18,
+   "text": "Data viitoare: soldatul care a luptat 29 de ani… într-un război terminat.",
+   "say": "Data viitoare: soldatul care a luptat douăzeci și nouă de ani... într-un război terminat.",
+   "expr": "banuitoare",
+   "file": "line-18.mp3"
+  }
+ ],
+ "chunk_jobs": [
+  "2f977b26-1cbf-4af1-a976-334ae1d9b761"
+ ],
+ "take": "bucati/bucata-0.mp3",
+ "cuts": [
+  2.8,
+  8.99,
+  12.92,
+  20.11,
+  26.2,
+  29.87,
+  35.61,
+  39.33,
+  43.94,
+  49.86,
+  55.95,
+  57.9,
+  60.59,
+  64.28,
+  68.2,
+  71.17,
+  75.64,
+  77.66
+ ]
+}

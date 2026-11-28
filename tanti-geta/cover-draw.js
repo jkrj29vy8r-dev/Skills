@@ -25,6 +25,22 @@ const COVERS = {
     geta: { expr: 'suparata', pose: 'shrug', x: 260, y: 2330, s: 1.3, look: { x: 12, y: -2 } },
     sticker: ['0 ÎNAPOI', 'stampila', 790, 1020, .12, 78],
   },
+  'stiloul-lui-poenaru': {
+    bg: ['#2f56b0', '#1d3570'], rays: ['rgba(255,255,255,.1)', 'rgba(255,255,255,0)'],
+    series: ['ROMÂNI DE NECREZUT', '#3'],
+    lines: [['STILOUL', YEL, 220, -.04], ['E INVENȚIE', '#fff', 135, .02], ['ROMÂNEASCĂ?!', '#fff', 125, -.02]],
+    art: [['patent', { x: 790, y: 1400, s: .62, o: {}, a: 5 }], ['fpen', { x: 930, y: 1660, s: .72, o: { drip: 1 }, t: .4 }]],
+    geta: { expr: 'socata', pose: 'cheeks', x: 250, y: 2330, s: 1.3, look: { x: 12, y: -4 } },
+    sticker: ['PARIS, 1827', 'stampila', 780, 1000, .1, 64],
+  },
+  'soldatul-din-jungla': {
+    bg: ['#1f5a3a', '#0f3a24'], rays: ['rgba(255,240,170,.08)', 'rgba(255,240,170,0)'],
+    series: ['RĂZBOAIE ABSURDE', '#3'],
+    lines: [['29 DE ANI', YEL, 220, -.04], ['ÎNTR-UN RĂZBOI', '#fff', 115, .02], ['TERMINAT!', '#fff', 165, -.03]],
+    art: [['jungle', { x: 540, y: 960, s: 1, o: { frame: 1, n: 30 } }], ['person', { x: 760, y: 1560, s: 1.2, o: { kind: 'onoda', pose: 'hips', mood: 'angry' } }], ['leaflets', { x: 540, y: 1160, s: 1, o: { n: 9, seed: 4 }, a: 2.2 }]],
+    geta: { expr: 'socata', pose: 'cheeks', x: 250, y: 2330, s: 1.3, look: { x: 12, y: -4 } },
+    sticker: ['NU CREDE!', 'stampila', 800, 1690, .12, 72],
+  },
 };
 
 function coverTitle(lines, y0) {

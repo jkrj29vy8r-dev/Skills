@@ -1,0 +1,174 @@
+{
+ "voice": "Elena",
+ "engine": "Higgsfield text2speech_v2 / ElevenLabs",
+ "voice_id": "ca83ca7f-c186-493d-bd69-0d765fa861b2",
+ "generated": "2026-11-28",
+ "method": "o singură bucată (bucati/bucata-0.mp3), redată continuu; granițele din render/align-voice.py",
+ "lines": [
+  {
+   "i": 0,
+   "text": "Un soldat a luptat 29 de ani într-un război care se terminase.",
+   "say": "Un soldat a luptat douăzeci și nouă de ani într-un război care se terminase.",
+   "expr": "socata",
+   "file": "line-00.mp3"
+  },
+  {
+   "i": 1,
+   "text": "Nimeni nu i-a zis? I-au zis. Nu i-a crezut.",
+   "say": "Nimeni nu i-a zis? I-au zis. Nu i-a crezut.",
+   "expr": "banuitoare",
+   "file": "line-01.mp3"
+  },
+  {
+   "i": 2,
+   "text": "Sunt Tanti Geta, și asta e cea mai mare încăpățânare din istorie.",
+   "say": "Sunt Tanti Geta, și asta e cea mai mare încăpățânare din istorie.",
+   "expr": "vesela",
+   "file": "line-02.mp3"
+  },
+  {
+   "i": 3,
+   "text": "Hiroo Onoda, locotenent japonez.",
+   "say": "Hiro Onoda, locotenent japonez.",
+   "expr": "explica",
+   "file": "line-03.mp3"
+  },
+  {
+   "i": 4,
+   "text": "În 1944 e trimis pe o insulă din Filipine: Lubang.",
+   "say": "În anul o mie nouă sute patruzeci și patru e trimis pe o insulă din Filipine: Lubang.",
+   "expr": "explica",
+   "file": "line-04.mp3"
+  },
+  {
+   "i": 5,
+   "text": "Ordinul: să nu se predea niciodată.",
+   "say": "Ordinul: să nu se predea niciodată.",
+   "expr": "suparata",
+   "file": "line-05.mp3"
+  },
+  {
+   "i": 6,
+   "text": "În 1945, Japonia se predă. Războiul s-a terminat.",
+   "say": "În anul o mie nouă sute patruzeci și cinci, Japonia se predă. Războiul s-a terminat.",
+   "expr": "socata",
+   "file": "line-06.mp3"
+  },
+  {
+   "i": 7,
+   "text": "Peste junglă cad fluturași: „Războiul s-a terminat!”",
+   "say": "Peste junglă cad fluturași: Războiul s-a terminat!",
+   "expr": "rade",
+   "file": "line-07.mp3"
+  },
+  {
+   "i": 8,
+   "text": "Onoda citește… și zice: „E o capcană.”",
+   "say": "Onoda citește... și zice: E o capcană.",
+   "expr": "banuitoare",
+   "file": "line-08.mp3"
+  },
+  {
+   "i": 9,
+   "text": "Și rămâne în junglă. Ani. Și ani. Și ani.",
+   "say": "Și rămâne în junglă. Ani. Și ani. Și ani.",
+   "expr": "explica",
+   "file": "line-09.mp3"
+  },
+  {
+   "i": 10,
+   "text": "Partea neagră: în acești ani, oamenii lui au ucis zeci de localnici.",
+   "say": "Partea neagră: în acești ani, oamenii lui au ucis zeci de localnici.",
+   "expr": "suparata",
+   "file": "line-10.mp3"
+  },
+  {
+   "i": 11,
+   "text": "În 1974, îl găsește un tânăr japonez, plecat să caute: pe Onoda, un urs panda și pe Yeti.",
+   "say": "În anul o mie nouă sute șaptezeci și patru, îl găsește un tânăr japonez, plecat să caute: pe Onoda, un urs panda și pe Yeti.",
+   "expr": "mirata",
+   "file": "line-11.mp3"
+  },
+  {
+   "i": 12,
+   "text": "L-a găsit pe primul de pe listă.",
+   "say": "L-a găsit pe primul de pe listă.",
+   "expr": "rade",
+   "file": "line-12.mp3"
+  },
+  {
+   "i": 13,
+   "text": "Dar Onoda nu se predă. Vrea ordin de la comandantul lui.",
+   "say": "Dar Onoda nu se predă. Vrea ordin de la comandantul lui.",
+   "expr": "explica",
+   "file": "line-13.mp3"
+  },
+  {
+   "i": 14,
+   "text": "Japonia îl caută pe fostul comandant. Între timp, devenise librar.",
+   "say": "Japonia îl caută pe fostul comandant. Între timp, devenise librar.",
+   "expr": "socata",
+   "file": "line-14.mp3"
+  },
+  {
+   "i": 15,
+   "text": "Omul zboară pe insulă și îi citește ordinul: „Gata. Poți să vii acasă.”",
+   "say": "Omul zboară pe insulă și îi citește ordinul: Gata. Poți să vii acasă.",
+   "expr": "explica",
+   "file": "line-15.mp3"
+  },
+  {
+   "i": 16,
+   "text": "După 29 de ani, Onoda se predă. În uniformă. Cu arma curată lună.",
+   "say": "După douăzeci și nouă de ani, Onoda se predă. În uniformă. Cu arma curată lună.",
+   "expr": "umeri",
+   "file": "line-16.mp3"
+  },
+  {
+   "i": 17,
+   "text": "El n-a crezut fluturașii 29 de ani. Noi credem orice de pe grupul de WhatsApp al blocului.",
+   "say": "El n-a crezut fluturașii douăzeci și nouă de ani. Noi credem orice de pe grupul de WhatsApp al blocului.",
+   "expr": "rade",
+   "file": "line-17.mp3"
+  },
+  {
+   "i": 18,
+   "text": "Eu sunt Tanti Geta.",
+   "say": "Eu sunt Tanti Geta.",
+   "expr": "explica",
+   "file": "line-18.mp3"
+  },
+  {
+   "i": 19,
+   "text": "Data viitoare: orașul în care oamenii au dansat până au căzut din picioare.",
+   "say": "Data viitoare: orașul în care oamenii au dansat până au căzut din picioare.",
+   "expr": "banuitoare",
+   "file": "line-19.mp3"
+  }
+ ],
+ "chunk_jobs": [
+  "738813dc-da76-41bd-8bd3-d910f7de0c73"
+ ],
+ "take": "bucati/bucata-0.mp3",
+ "cuts": [
+  4.77,
+  9.05,
+  14.46,
+  17.83,
+  23.84,
+  27.21,
+  33.19,
+  37.09,
+  40.87,
+  45.11,
+  50.69,
+  59.98,
+  62.27,
+  66.72,
+  72.0,
+  77.82,
+  84.0,
+  90.81,
+  93.0
+ ]
+}
