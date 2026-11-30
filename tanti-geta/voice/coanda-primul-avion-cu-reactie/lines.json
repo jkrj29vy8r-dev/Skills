@@ -1,0 +1,763 @@
+{
+ "voice": "Elena",
+ "engine": "Higgsfield text2speech_v2 / ElevenLabs",
+ "voice_id": "ca83ca7f-c186-493d-bd69-0d765fa861b2",
+ "generated": "2026-11-30",
+ "style": "text de bârfă (mostra A), fără accelerare",
+ "method": "o singură bucată (bucati/bucata-0.mp3), redată continuu; granițele și momentele cuvintelor din render/align-voice.py",
+ "lines": [
+  {
+   "i": 0,
+   "text": "Primul avion cu reacție din lume… l-a făcut un român. În 1910!",
+   "say": "Primul avion cu reacție din lume... l-a făcut un român. În anul o mie nouă sute zece!",
+   "expr": "socata",
+   "file": "line-00.mp3"
+  },
+  {
+   "i": 1,
+   "text": "Cu 29 de ani înaintea nemților!",
+   "say": "Cu douăzeci și nouă de ani înaintea nemților!",
+   "expr": "socata",
+   "file": "line-01.mp3"
+  },
+  {
+   "i": 2,
+   "text": "Sunt Tanti Geta… și azi verificăm mitul.",
+   "say": "Sunt Tanti Geta... și azi verificăm mitul.",
+   "expr": "banuitoare",
+   "file": "line-02.mp3"
+  },
+  {
+   "i": 3,
+   "text": "Henri Coandă, băiat din București, își arată avionul la Paris.",
+   "say": "Anri Coandă, băiat din București, își arată avionul la Paris.",
+   "expr": "explica",
+   "file": "line-03.mp3"
+  },
+  {
+   "i": 4,
+   "text": "La salonul aviației.",
+   "say": "La salonul aviației.",
+   "expr": "explica",
+   "file": "line-04.mp3"
+  },
+  {
+   "i": 5,
+   "text": "Singurul avion din salon… fără elice!",
+   "say": "Singurul avion din salon... fără elice!",
+   "expr": "mirata",
+   "file": "line-05.mp3"
+  },
+  {
+   "i": 6,
+   "text": "În față: o turbină. Și acum vine partea bună…",
+   "say": "În față: o turbină. Și acum vine partea bună...",
+   "expr": "banuitoare",
+   "file": "line-06.mp3"
+  },
+  {
+   "i": 7,
+   "text": "Turbina nu ardea nimic. Un motor învârtea un ventilator.",
+   "say": "Turbina nu ardea nimic. Un motor învârtea un ventilator.",
+   "expr": "explica",
+   "file": "line-07.mp3"
+  },
+  {
+   "i": 8,
+   "text": "Practic… un uscător de păr cu aripi.",
+   "say": "Practic... un uscător de păr cu aripi.",
+   "expr": "rade",
+   "file": "line-08.mp3"
+  },
+  {
+   "i": 9,
+   "text": "Și a zburat? Coandă zicea că da… și că a luat foc.",
+   "say": "Și a zburat? Coandă zicea că da... și că a luat foc.",
+   "expr": "socata",
+   "file": "line-09.mp3"
+  },
+  {
+   "i": 10,
+   "text": "Doar că a povestit asta… după 40 de ani.",
+   "say": "Doar că a povestit asta... după patruzeci de ani.",
+   "expr": "banuitoare",
+   "file": "line-10.mp3"
+  },
+  {
+   "i": 11,
+   "text": "Iar ziarele de atunci? Niciun rând.",
+   "say": "Iar ziarele de atunci? Niciun rând.",
+   "expr": "suparata",
+   "file": "line-11.mp3"
+  },
+  {
+   "i": 12,
+   "text": "Verdictul: FALS. Primul a zburat abia în ’39, la nemți.",
+   "say": "Verdictul: fals. Primul a zburat abia în treizeci și nouă, la nemți.",
+   "expr": "socata",
+   "file": "line-12.mp3"
+  },
+  {
+   "i": 13,
+   "text": "Dar efectul Coandă? Ăla chiar e al lui.",
+   "say": "Dar efectul Coandă? Ăla chiar e al lui.",
+   "expr": "vesela",
+   "file": "line-13.mp3"
+  },
+  {
+   "i": 14,
+   "text": "Voi l-ați fi crezut? Scrieți DA sau NU.",
+   "say": "Voi l-ați fi crezut? Scrieți da sau nu.",
+   "expr": "explica",
+   "file": "line-14.mp3"
+  },
+  {
+   "i": 15,
+   "text": "Mâine: Traian Vuia. A zburat el primul?",
+   "say": "Mâine: Traian Vuia. A zburat el primul?",
+   "expr": "banuitoare",
+   "file": "line-15.mp3"
+  },
+  {
+   "i": 16,
+   "text": "Deci, data viitoare când auzi că…",
+   "say": "Deci, data viitoare când auzi că...",
+   "expr": "sopteste",
+   "file": "line-16.mp3"
+  }
+ ],
+ "chunk_jobs": [
+  "d854f093-7b3c-4fa3-afaf-62fd2268dd89"
+ ],
+ "take": "bucati/bucata-0.mp3",
+ "cuts": [
+  6.58,
+  9.69,
+  13.46,
+  18.2,
+  20.03,
+  23.64,
+  27.67,
+  31.86,
+  34.55,
+  39.04,
+  42.26,
+  45.62,
+  50.97,
+  54.59,
+  58.2,
+  61.83
+ ],
+ "words": [
+  [
+   [
+    0.0,
+    6
+   ],
+   [
+    0.3,
+    5
+   ],
+   [
+    0.74,
+    2
+   ],
+   [
+    0.88,
+    7
+   ],
+   [
+    1.32,
+    3
+   ],
+   [
+    1.61,
+    4
+   ],
+   [
+    1.94,
+    2
+   ],
+   [
+    2.01,
+    5
+   ],
+   [
+    2.57,
+    2
+   ],
+   [
+    2.85,
+    5
+   ],
+   [
+    3.95,
+    2
+   ],
+   [
+    4.085,
+    4
+   ],
+   [
+    4.44,
+    1
+   ],
+   [
+    4.56,
+    3
+   ],
+   [
+    5.05,
+    4
+   ],
+   [
+    5.32,
+    4
+   ],
+   [
+    5.64,
+    4
+   ]
+  ],
+  [
+   [
+    6.66,
+    2
+   ],
+   [
+    6.72,
+    8
+   ],
+   [
+    7.29,
+    2
+   ],
+   [
+    7.37,
+    4
+   ],
+   [
+    7.69,
+    2
+   ],
+   [
+    7.81,
+    3
+   ],
+   [
+    8.1,
+    8
+   ],
+   [
+    8.665,
+    8
+   ]
+  ],
+  [
+   [
+    9.81,
+    4
+   ],
+   [
+    10.14,
+    5
+   ],
+   [
+    10.64,
+    4
+   ],
+   [
+    11.295,
+    2
+   ],
+   [
+    11.495,
+    3
+   ],
+   [
+    11.78,
+    9
+   ],
+   [
+    12.39,
+    5
+   ]
+  ],
+  [
+   [
+    13.8,
+    4
+   ],
+   [
+    14.2,
+    6
+   ],
+   [
+    15.09,
+    5
+   ],
+   [
+    15.19,
+    3
+   ],
+   [
+    15.28,
+    9
+   ],
+   [
+    16.2,
+    3
+   ],
+   [
+    16.42,
+    5
+   ],
+   [
+    16.7,
+    7
+   ],
+   [
+    17.24,
+    2
+   ],
+   [
+    17.345,
+    5
+   ]
+  ],
+  [
+   [
+    18.25,
+    2
+   ],
+   [
+    18.46,
+    7
+   ],
+   [
+    18.94,
+    8
+   ]
+  ],
+  [
+   [
+    20.15,
+    8
+   ],
+   [
+    20.72,
+    5
+   ],
+   [
+    21.11,
+    3
+   ],
+   [
+    21.26,
+    5
+   ],
+   [
+    22.24,
+    4
+   ],
+   [
+    22.64,
+    5
+   ]
+  ],
+  [
+   [
+    23.7,
+    2
+   ],
+   [
+    23.965,
+    4
+   ],
+   [
+    24.66,
+    1
+   ],
+   [
+    24.81,
+    7
+   ],
+   [
+    25.89,
+    2
+   ],
+   [
+    26.03,
+    4
+   ],
+   [
+    26.42,
+    4
+   ],
+   [
+    26.65,
+    6
+   ],
+   [
+    26.98,
+    4
+   ]
+  ],
+  [
+   [
+    27.73,
+    7
+   ],
+   [
+    28.24,
+    2
+   ],
+   [
+    28.38,
+    5
+   ],
+   [
+    28.69,
+    5
+   ],
+   [
+    29.49,
+    2
+   ],
+   [
+    29.68,
+    5
+   ],
+   [
+    30.15,
+    8
+   ],
+   [
+    30.54,
+    2
+   ],
+   [
+    30.68,
+    10
+   ]
+  ],
+  [
+   [
+    31.95,
+    7
+   ],
+   [
+    32.56,
+    2
+   ],
+   [
+    32.64,
+    7
+   ],
+   [
+    33.2,
+    2
+   ],
+   [
+    33.31,
+    3
+   ],
+   [
+    33.54,
+    2
+   ],
+   [
+    33.64,
+    5
+   ]
+  ],
+  [
+   [
+    34.72,
+    2
+   ],
+   [
+    34.94,
+    1
+   ],
+   [
+    35.07,
+    6
+   ],
+   [
+    36.17,
+    6
+   ],
+   [
+    36.61,
+    5
+   ],
+   [
+    36.92,
+    2
+   ],
+   [
+    37.09,
+    2
+   ],
+   [
+    37.57,
+    2
+   ],
+   [
+    37.73,
+    2
+   ],
+   [
+    37.845,
+    1
+   ],
+   [
+    37.925,
+    4
+   ],
+   [
+    38.25,
+    3
+   ]
+  ],
+  [
+   [
+    39.02,
+    4
+   ],
+   [
+    39.32,
+    2
+   ],
+   [
+    39.395,
+    1
+   ],
+   [
+    39.46,
+    8
+   ],
+   [
+    40.05,
+    4
+   ],
+   [
+    40.63,
+    4
+   ],
+   [
+    40.87,
+    9
+   ],
+   [
+    41.5,
+    2
+   ],
+   [
+    41.61,
+    3
+   ]
+  ],
+  [
+   [
+    42.35,
+    3
+   ],
+   [
+    42.675,
+    7
+   ],
+   [
+    43.2,
+    2
+   ],
+   [
+    43.31,
+    6
+   ],
+   [
+    44.17,
+    6
+   ],
+   [
+    44.84,
+    4
+   ]
+  ],
+  [
+   [
+    45.73,
+    9
+   ],
+   [
+    46.89,
+    4
+   ],
+   [
+    47.97,
+    6
+   ],
+   [
+    48.27,
+    1
+   ],
+   [
+    48.35,
+    6
+   ],
+   [
+    48.75,
+    4
+   ],
+   [
+    49.035,
+    2
+   ],
+   [
+    49.15,
+    8
+   ],
+   [
+    49.55,
+    2
+   ],
+   [
+    49.63,
+    4
+   ],
+   [
+    50.05,
+    2
+   ],
+   [
+    50.16,
+    5
+   ]
+  ],
+  [
+   [
+    51.06,
+    3
+   ],
+   [
+    51.36,
+    7
+   ],
+   [
+    51.95,
+    6
+   ],
+   [
+    52.94,
+    3
+   ],
+   [
+    53.33,
+    5
+   ],
+   [
+    53.67,
+    1
+   ],
+   [
+    53.84,
+    2
+   ],
+   [
+    53.98,
+    3
+   ]
+  ],
+  [
+   [
+    54.75,
+    3
+   ],
+   [
+    54.995,
+    4
+   ],
+   [
+    55.28,
+    2
+   ],
+   [
+    55.34,
+    6
+   ],
+   [
+    56.26,
+    7
+   ],
+   [
+    56.91,
+    2
+   ],
+   [
+    57.15,
+    3
+   ],
+   [
+    57.56,
+    2
+   ]
+  ],
+  [
+   [
+    58.31,
+    5
+   ],
+   [
+    59.04,
+    6
+   ],
+   [
+    59.44,
+    4
+   ],
+   [
+    60.05,
+    1
+   ],
+   [
+    60.23,
+    6
+   ],
+   [
+    60.67,
+    2
+   ],
+   [
+    60.8,
+    6
+   ]
+  ],
+  [
+   [
+    62.14,
+    4
+   ],
+   [
+    62.66,
+    4
+   ],
+   [
+    62.99,
+    8
+   ],
+   [
+    63.51,
+    4
+   ],
+   [
+    63.69,
+    4
+   ],
+   [
+    64.14,
+    2
+   ]
+  ]
+ ]
+}

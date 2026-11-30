@@ -1,0 +1,711 @@
+[
+ [
+  {
+   "w": "Primul",
+   "hl": false,
+   "t": 0.3
+  },
+  {
+   "w": "avion",
+   "hl": false,
+   "t": 0.636
+  },
+  {
+   "w": "cu",
+   "hl": false,
+   "t": 1.092
+  },
+  {
+   "w": "reacție",
+   "hl": false,
+   "t": 1.235
+  },
+  {
+   "w": "din",
+   "hl": false,
+   "t": 1.751
+  },
+  {
+   "w": "lume…",
+   "hl": false,
+   "t": 2.039
+  },
+  {
+   "w": "l-a",
+   "hl": false,
+   "t": 2.304
+  },
+  {
+   "w": "făcut",
+   "hl": false,
+   "t": 2.53
+  },
+  {
+   "w": "un",
+   "hl": false,
+   "t": 3.217
+  },
+  {
+   "w": "român.",
+   "hl": true,
+   "t": 3.687
+  },
+  {
+   "w": "În",
+   "hl": false,
+   "t": 4.454
+  },
+  {
+   "w": "1910!",
+   "hl": true,
+   "t": 4.644
+  }
+ ],
+ [
+  {
+   "w": "Cu",
+   "hl": false,
+   "t": 6.96
+  },
+  {
+   "w": "29",
+   "hl": true,
+   "t": 7.02
+  },
+  {
+   "w": "de",
+   "hl": true,
+   "t": 7.99
+  },
+  {
+   "w": "ani",
+   "hl": true,
+   "t": 8.11
+  },
+  {
+   "w": "înaintea",
+   "hl": false,
+   "t": 8.4
+  },
+  {
+   "w": "nemților!",
+   "hl": false,
+   "t": 8.965
+  }
+ ],
+ [
+  {
+   "w": "Sunt",
+   "hl": false,
+   "t": 10.11
+  },
+  {
+   "w": "Tanti",
+   "hl": true,
+   "t": 10.44
+  },
+  {
+   "w": "Geta…",
+   "hl": true,
+   "t": 10.94
+  },
+  {
+   "w": "și",
+   "hl": false,
+   "t": 11.595
+  },
+  {
+   "w": "azi",
+   "hl": false,
+   "t": 11.795
+  },
+  {
+   "w": "verificăm",
+   "hl": false,
+   "t": 12.08
+  },
+  {
+   "w": "mitul.",
+   "hl": true,
+   "t": 12.69
+  }
+ ],
+ [
+  {
+   "w": "Henri",
+   "hl": true,
+   "t": 13.59
+  },
+  {
+   "w": "Coandă,",
+   "hl": true,
+   "t": 14.123
+  },
+  {
+   "w": "băiat",
+   "hl": false,
+   "t": 14.896
+  },
+  {
+   "w": "din",
+   "hl": false,
+   "t": 15
+  },
+  {
+   "w": "București,",
+   "hl": false,
+   "t": 15.133
+  },
+  {
+   "w": "își",
+   "hl": false,
+   "t": 16.022
+  },
+  {
+   "w": "arată",
+   "hl": false,
+   "t": 16.231
+  },
+  {
+   "w": "avionul",
+   "hl": false,
+   "t": 16.512
+  },
+  {
+   "w": "la",
+   "hl": false,
+   "t": 17.037
+  },
+  {
+   "w": "Paris.",
+   "hl": true,
+   "t": 17.141
+  }
+ ],
+ [
+  {
+   "w": "La",
+   "hl": false,
+   "t": 18.04
+  },
+  {
+   "w": "salonul",
+   "hl": true,
+   "t": 18.25
+  },
+  {
+   "w": "aviației.",
+   "hl": true,
+   "t": 18.73
+  }
+ ],
+ [
+  {
+   "w": "Singurul",
+   "hl": false,
+   "t": 19.94
+  },
+  {
+   "w": "avion",
+   "hl": false,
+   "t": 20.51
+  },
+  {
+   "w": "din",
+   "hl": false,
+   "t": 20.9
+  },
+  {
+   "w": "salon…",
+   "hl": false,
+   "t": 21.05
+  },
+  {
+   "w": "fără",
+   "hl": true,
+   "t": 22.03
+  },
+  {
+   "w": "elice!",
+   "hl": true,
+   "t": 22.43
+  }
+ ],
+ [
+  {
+   "w": "În",
+   "hl": false,
+   "t": 23.49
+  },
+  {
+   "w": "față:",
+   "hl": false,
+   "t": 23.755
+  },
+  {
+   "w": "o",
+   "hl": false,
+   "t": 24.45
+  },
+  {
+   "w": "turbină.",
+   "hl": true,
+   "t": 24.6
+  },
+  {
+   "w": "Și",
+   "hl": false,
+   "t": 25.68
+  },
+  {
+   "w": "acum",
+   "hl": false,
+   "t": 25.82
+  },
+  {
+   "w": "vine",
+   "hl": false,
+   "t": 26.21
+  },
+  {
+   "w": "partea",
+   "hl": false,
+   "t": 26.44
+  },
+  {
+   "w": "bună…",
+   "hl": false,
+   "t": 26.77
+  }
+ ],
+ [
+  {
+   "w": "Turbina",
+   "hl": false,
+   "t": 27.52
+  },
+  {
+   "w": "nu",
+   "hl": false,
+   "t": 28.03
+  },
+  {
+   "w": "ardea",
+   "hl": false,
+   "t": 28.17
+  },
+  {
+   "w": "nimic.",
+   "hl": false,
+   "t": 28.48
+  },
+  {
+   "w": "Un",
+   "hl": false,
+   "t": 29.28
+  },
+  {
+   "w": "motor",
+   "hl": false,
+   "t": 29.47
+  },
+  {
+   "w": "învârtea",
+   "hl": false,
+   "t": 29.94
+  },
+  {
+   "w": "un",
+   "hl": false,
+   "t": 30.33
+  },
+  {
+   "w": "ventilator.",
+   "hl": true,
+   "t": 30.47
+  }
+ ],
+ [
+  {
+   "w": "Practic…",
+   "hl": false,
+   "t": 31.74
+  },
+  {
+   "w": "un",
+   "hl": false,
+   "t": 32.35
+  },
+  {
+   "w": "uscător",
+   "hl": true,
+   "t": 32.43
+  },
+  {
+   "w": "de",
+   "hl": true,
+   "t": 32.99
+  },
+  {
+   "w": "păr",
+   "hl": true,
+   "t": 33.1
+  },
+  {
+   "w": "cu",
+   "hl": false,
+   "t": 33.33
+  },
+  {
+   "w": "aripi.",
+   "hl": false,
+   "t": 33.43
+  }
+ ],
+ [
+  {
+   "w": "Și",
+   "hl": false,
+   "t": 34.43
+  },
+  {
+   "w": "a",
+   "hl": false,
+   "t": 34.65
+  },
+  {
+   "w": "zburat?",
+   "hl": false,
+   "t": 34.78
+  },
+  {
+   "w": "Coandă",
+   "hl": false,
+   "t": 35.88
+  },
+  {
+   "w": "zicea",
+   "hl": false,
+   "t": 36.32
+  },
+  {
+   "w": "că",
+   "hl": false,
+   "t": 36.63
+  },
+  {
+   "w": "da…",
+   "hl": false,
+   "t": 36.8
+  },
+  {
+   "w": "și",
+   "hl": false,
+   "t": 37.28
+  },
+  {
+   "w": "că",
+   "hl": false,
+   "t": 37.44
+  },
+  {
+   "w": "a",
+   "hl": true,
+   "t": 37.555
+  },
+  {
+   "w": "luat",
+   "hl": true,
+   "t": 37.635
+  },
+  {
+   "w": "foc.",
+   "hl": true,
+   "t": 37.96
+  }
+ ],
+ [
+  {
+   "w": "Doar",
+   "hl": false,
+   "t": 38.73
+  },
+  {
+   "w": "că",
+   "hl": false,
+   "t": 39.03
+  },
+  {
+   "w": "a",
+   "hl": false,
+   "t": 39.105
+  },
+  {
+   "w": "povestit",
+   "hl": false,
+   "t": 39.17
+  },
+  {
+   "w": "asta…",
+   "hl": false,
+   "t": 39.76
+  },
+  {
+   "w": "după",
+   "hl": false,
+   "t": 40.34
+  },
+  {
+   "w": "40",
+   "hl": true,
+   "t": 40.58
+  },
+  {
+   "w": "de",
+   "hl": true,
+   "t": 41.21
+  },
+  {
+   "w": "ani.",
+   "hl": true,
+   "t": 41.32
+  }
+ ],
+ [
+  {
+   "w": "Iar",
+   "hl": false,
+   "t": 42.06
+  },
+  {
+   "w": "ziarele",
+   "hl": false,
+   "t": 42.385
+  },
+  {
+   "w": "de",
+   "hl": false,
+   "t": 42.91
+  },
+  {
+   "w": "atunci?",
+   "hl": false,
+   "t": 43.02
+  },
+  {
+   "w": "Niciun",
+   "hl": true,
+   "t": 43.88
+  },
+  {
+   "w": "rând.",
+   "hl": true,
+   "t": 44.55
+  }
+ ],
+ [
+  {
+   "w": "Verdictul:",
+   "hl": false,
+   "t": 45.44
+  },
+  {
+   "w": "FALS.",
+   "hl": true,
+   "t": 46.6
+  },
+  {
+   "w": "Primul",
+   "hl": false,
+   "t": 47.68
+  },
+  {
+   "w": "a",
+   "hl": false,
+   "t": 47.98
+  },
+  {
+   "w": "zburat",
+   "hl": false,
+   "t": 48.06
+  },
+  {
+   "w": "abia",
+   "hl": false,
+   "t": 48.46
+  },
+  {
+   "w": "în",
+   "hl": false,
+   "t": 48.745
+  },
+  {
+   "w": "’39,",
+   "hl": true,
+   "t": 48.86
+  },
+  {
+   "w": "la",
+   "hl": false,
+   "t": 49.76
+  },
+  {
+   "w": "nemți.",
+   "hl": false,
+   "t": 49.87
+  }
+ ],
+ [
+  {
+   "w": "Dar",
+   "hl": false,
+   "t": 50.77
+  },
+  {
+   "w": "efectul",
+   "hl": true,
+   "t": 51.07
+  },
+  {
+   "w": "Coandă?",
+   "hl": true,
+   "t": 51.66
+  },
+  {
+   "w": "Ăla",
+   "hl": false,
+   "t": 52.65
+  },
+  {
+   "w": "chiar",
+   "hl": false,
+   "t": 53.04
+  },
+  {
+   "w": "e",
+   "hl": false,
+   "t": 53.38
+  },
+  {
+   "w": "al",
+   "hl": false,
+   "t": 53.55
+  },
+  {
+   "w": "lui.",
+   "hl": false,
+   "t": 53.69
+  }
+ ],
+ [
+  {
+   "w": "Voi",
+   "hl": false,
+   "t": 54.46
+  },
+  {
+   "w": "l-ați",
+   "hl": false,
+   "t": 54.705
+  },
+  {
+   "w": "fi",
+   "hl": false,
+   "t": 54.99
+  },
+  {
+   "w": "crezut?",
+   "hl": false,
+   "t": 55.05
+  },
+  {
+   "w": "Scrieți",
+   "hl": false,
+   "t": 55.97
+  },
+  {
+   "w": "DA",
+   "hl": true,
+   "t": 56.62
+  },
+  {
+   "w": "sau",
+   "hl": false,
+   "t": 56.86
+  },
+  {
+   "w": "NU.",
+   "hl": true,
+   "t": 57.27
+  }
+ ],
+ [
+  {
+   "w": "Mâine:",
+   "hl": false,
+   "t": 57.99
+  },
+  {
+   "w": "Traian",
+   "hl": true,
+   "t": 58.72
+  },
+  {
+   "w": "Vuia.",
+   "hl": true,
+   "t": 59.12
+  },
+  {
+   "w": "A",
+   "hl": false,
+   "t": 59.73
+  },
+  {
+   "w": "zburat",
+   "hl": false,
+   "t": 59.91
+  },
+  {
+   "w": "el",
+   "hl": false,
+   "t": 60.35
+  },
+  {
+   "w": "primul?",
+   "hl": false,
+   "t": 60.48
+  }
+ ],
+ [
+  {
+   "w": "Deci,",
+   "hl": false,
+   "t": 61.47
+  },
+  {
+   "w": "data",
+   "hl": false,
+   "t": 61.99
+  },
+  {
+   "w": "viitoare",
+   "hl": false,
+   "t": 62.32
+  },
+  {
+   "w": "când",
+   "hl": false,
+   "t": 62.84
+  },
+  {
+   "w": "auzi",
+   "hl": false,
+   "t": 63.02
+  },
+  {
+   "w": "că…",
+   "hl": false,
+   "t": 63.47
+  }
+ ]
+]

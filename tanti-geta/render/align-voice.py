@@ -77,8 +77,9 @@ def main():
 
     # cuvintele Alinei -> replici (după numărul de litere)
     need = [letters(l['say']) for l in L]
-    starts, k, acc = [None], 0, 0
+    starts, k, acc, wline = [None], 0, 0, []
     for w, o, du in words:
+        wline.append(k)
         if starts[k] is None:
             starts[k] = o
         acc += letters(w)
@@ -104,6 +105,15 @@ def main():
         tb = float(np.median(mp[fa])) * .01
         near = [p for p in ps if abs(p[0] - tb) < .45]
         cuts.append(round(max(near, key=lambda p: p[1] - abs(p[0] - tb) * 1.5)[0] if near else tb, 2))
+    # momentul fiecărui cuvânt în înregistrarea Elenei (pentru subtitrări karaoke și efecte pe cuvânt)
+    def tmap(s):
+        fa = min(max(int(round(s / .01)), 0), A.shape[1] - 1)
+        while fa not in mp:
+            fa -= 1
+        return round(float(np.median(mp[fa])) * .01, 3)
+    wt = [[] for _ in L]
+    for (w, o, du), li in zip(words, wline):
+        wt[li].append([tmap(o), letters(w)])
     for i, l in enumerate(L):
         a = 0 if i == 0 else cuts[i - 1]
         b = cuts[i] if i < len(cuts) else bdur
@@ -112,6 +122,7 @@ def main():
     if '--save' in sys.argv:
         meta['take'] = os.path.relpath(take_path, d)
         meta['cuts'] = cuts
+        meta['words'] = wt
         json.dump(meta, open(lines_json, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         print('salvat în', lines_json)
 

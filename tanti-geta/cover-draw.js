@@ -49,6 +49,21 @@ const COVERS = {
     geta: { expr: 'socata', pose: 'cheeks', x: 250, y: 2330, s: 1.3, look: { x: 12, y: -4 } },
     sticker: ['STRASBOURG, 1518', 'negru', 760, 1080, .06, 56],
   },
+  'coanda-A': {
+    bg: ['#2A7BD8', '#1d5aa8'], rays: ['rgba(255,255,255,.14)', 'rgba(255,255,255,0)'],
+    series: ['MITURI ROMÂNEȘTI', '#2'],
+    lines: [['COANDĂ', '#FFD23F', 230, -.04], ['A ZBURAT', '#fff', 160, .02], ['PRIMUL?', '#FFD23F', 190, -.03]],
+    art: [['coandaplane', { x: 720, y: 1420, s: .9, o: { fly: 1 } }], ['mythstamp', { x: 790, y: 990, s: .64, o: {}, a: 3 }]],
+    geta: { expr: 'banuitoare', pose: 'finger', x: 250, y: 2330, s: 1.3, look: { x: 12, y: -4 } },
+  },
+  'coanda-B': {
+    bg: ['#E5322D', '#a81f1b'], rays: ['rgba(255,210,63,.18)', 'rgba(255,210,63,0)'],
+    series: ['MITURI ROMÂNEȘTI', '#2'],
+    lines: [['1910', '#FFD23F', 230, -.04], ['PRIMUL JET', '#fff', 150, .02], ['ROMÂNESC?', '#fff', 150, -.03]],
+    art: [['coandaplane', { x: 720, y: 1300, s: .9, o: { fire: 1 } }]],
+    geta: { expr: 'socata', pose: 'cheeks', x: 250, y: 2330, s: 1.3, look: { x: 12, y: -4 } },
+    sticker: ['ADEVĂRAT SAU FALS?', 'negru', 760, 1640, .05, 50],
+  },
 };
 
 function coverTitle(lines, y0) {

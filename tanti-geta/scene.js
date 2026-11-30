@@ -167,6 +167,8 @@ const PERSON = {
   stoker: { coat: '#3a3a3a', pants: '#2b2b2b', hat: 'none', hair: '#a0612e', beard: 2 },
   queen: { coat: '#efe4f7', pants: '#efe4f7', hat: 'none', hair: '#7a4a2a', dress: 1, gold: 1 },
   paznic: { coat: '#2f4f7a', pants: '#2b2f3a', hat: 'cap', hair: '#4a3a2a', must: 'small' },
+  coanda: { coat: '#2b2f3a', pants: '#2b2f3a', hat: 'goggles', hair: '#1d1410', must: 'small', collar: 1 },
+  vuia: { coat: '#4a3a2e', pants: '#2b2b2b', hat: 'none', hair: '#3a2a1e', must: 'small', beard: 1, collar: 1 },
   lenin: { coat: '#2b2b2b', pants: '#2b2b2b', hat: 'flat', hair: '#a0612e', goatee: 1 },
   young: { coat: '#5a4a6e', pants: '#2b2f3a', hat: 'none', hair: '#2a1a14', must: 'small' },
 };
@@ -228,6 +230,7 @@ function drawPerson(o, t) {
   else if (P.hat === 'flat') { ctx.beginPath(); ctx.ellipse(0, hy - 44, 76, 38, 0, Math.PI, TAU); ctx.closePath(); stroke8('#3a3a3a', 7); ell(40, hy - 44, 56, 13); stroke8('#2a2a2a', 6); }
   else if (P.hat === 'cusma') { ctx.beginPath(); ctx.moveTo(-66, hy - 40); ctx.quadraticCurveTo(-80, hy - 150, 0, hy - 160); ctx.quadraticCurveTo(80, hy - 150, 66, hy - 40); ctx.closePath(); stroke8('#2a1d16', 7); ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 4; for (let k = -50; k <= 50; k += 20) seg(k, hy - 50, k + 6, hy - 140); }
   else if (P.hat === 'jcap') { ctx.beginPath(); ctx.ellipse(0, hy - 40, 74, 46, 0, Math.PI, TAU); ctx.closePath(); stroke8('#7d7a4a', 7); ell(34, hy - 40, 52, 12); stroke8('#5f5c38', 6); for (const s of [-1, 1]) { rr(s * 70 - 14, hy - 40, 28, 70, 8); stroke8('#7d7a4a', 5); } circ(0, hy - 64, 9); ctx.fillStyle = '#e0b13a'; ctx.fill(); }
+  else if (P.hat === 'goggles') { ctx.fillStyle = P.hair; ctx.beginPath(); ctx.ellipse(0, hy - 30, 74, 50, 0, Math.PI, TAU); ctx.fill(); ctx.fillStyle = '#6b4a2a'; ctx.fillRect(-74, hy - 64, 148, 16); for (const s of [-1, 1]) { circ(s * 30, hy - 58, 22); stroke8('#9fd3e6', 5); } }
   else if (P.hat === 'widow') { ctx.fillStyle = P.hair; ctx.beginPath(); ctx.moveTo(-72, hy + 10); ctx.quadraticCurveTo(-80, hy - 80, 0, hy - 74); ctx.quadraticCurveTo(80, hy - 80, 72, hy + 10); ctx.quadraticCurveTo(50, hy - 40, 0, hy - 10); ctx.quadraticCurveTo(-50, hy - 40, -72, hy + 10); ctx.fill(); }
   else if (P.hat === 'vlad') { rr(-66, hy - 140, 132, 96, 30); stroke8('#8e1b2a', 7); ctx.fillStyle = '#e0b13a'; ctx.fillRect(-64, hy - 62, 128, 16); ctx.fillStyle = '#fff'; for (let x = -54; x <= 54; x += 18) { circ(x, hy - 54, 5); ctx.fill(); } circ(20, hy - 110, 16); stroke8('#e0b13a', 4); ctx.save(); ctx.translate(30, hy - 120); ctx.rotate(.5 + Math.sin(t * 3) * .05); ell(0, -50, 16, 60); stroke8('#f2efe9', 4); ctx.restore(); }
   else if (P.hat === 'none') { ctx.fillStyle = P.hair; ctx.beginPath(); ctx.ellipse(0, hy - 30, 72, 46, 0, Math.PI, TAU); ctx.fill(); }
@@ -774,7 +777,7 @@ function fireVisual(name) {
   if (name === 'thunder') { S.flash = 1; S.shake = Math.max(S.shake, .55); SCENE.bolt = { t: SCENE.now, x: 300 + Math.random() * 480, seed: Math.random() * 1e4 | 0 }; }
   else if (name === 'heart') { SCENE.pulse = SCENE.now; S.bump = Math.max(S.bump, 1.4); }
   else if (name === 'impact' || name === 'organ') { S.shake = Math.max(S.shake, .5); S.bump = Math.max(S.bump, 2); S.flash = Math.max(S.flash, .25); }
-  else fire(name);
+  else { const ac = actx; actx = null; try { fire(name); } finally { actx = ac; } }   // doar partea vizuală: sunetul e deja programat
 }
 const _fireOrig = fire;
 fire = function (name) { if (['thunder', 'heart', 'impact', 'organ'].includes(name)) { if (actx && SFX[name]) SFX[name](aNow()); fireVisual(name); return; } _fireOrig(name); };
@@ -1243,3 +1246,201 @@ window.offlineStart = cfg => {
   }
   return n;
 };
+
+
+/* =========================================================
+   SINCRONIZARE PE CUVINTE + KARAOKE + BUCLĂ + TĂCERE ÎNAINTEA CULMINAȚIEI (v2)
+   ========================================================= */
+window.SFX_LOG = [];
+for (const k of Object.keys(SFX)) { const f = SFX[k]; SFX[k] = t => { if (OFF) window.SFX_LOG.push({ sfx: k, t: +(t - .01).toFixed(2) }); return f(t); }; }
+const _addSfx = Object.assign; // (SFX adăugate după acest punct nu se înregistrează în foaie)
+const _offStart5 = window.offlineStart;
+window.offlineStart = cfg => {
+  window.SFX_LOG = [];
+  const n = _offStart5(cfg);
+  SCENE.capWords = cfg.capWords || null; SCENE.lineStart = cfg.lineStart || []; SCENE.snap0 = null;
+  const E2 = S.ep && EPISODES[S.ep.scene];
+  if (E2 && E2.music === 'story') {
+    const lvl = E2.musicLevel || .3, g = actx.createGain(); g.gain.value = lvl; g.connect(fxBus);
+    const T = k => (SCENE.lineStart[k] ?? 0);
+    const plan = (E2.musicPlan || [{ line: 0, mood: 'light' }]).map((p, i, A) => ({ mood: p.mood, a: T(p.line), b: i + 1 < A.length ? T(A[i + 1].line) : cfg.total + .5 }));
+    for (const p of plan) storyBed(p.a + .05, p.b - p.a, g, p.mood);
+    // ducking sub voce (~65%)
+    cfg.env.forEach((e, f) => { if (f % 2 === 0) g.gain.setTargetAtTime(lvl * (1 - .65 * Math.min(1, e * 1.5)), f / cfg.fps, .08); });
+    // tăcere înaintea culminației
+    if (E2.silence && SCENE.capWords) { const w = (SCENE.capWords[E2.silence.line] || [])[E2.silence.word || 0]; if (w) { const h = w.t, a0 = h - (E2.silence.before || 1.3); g.gain.cancelScheduledValues(a0 - .2); g.gain.setTargetAtTime(.0001, a0, .05); g.gain.setTargetAtTime(lvl, h + .05, .05); cfg.env.forEach((e, f) => { const tt = f / cfg.fps; if (f % 2 === 0 && tt > h + .3) g.gain.setTargetAtTime(lvl * (1 - .65 * Math.min(1, e * 1.5)), tt, .08); }); } }
+    g.gain.setTargetAtTime(.0001, cfg.total - .4, .25);
+  }
+  return n;
+};
+function storyBed(t0, dur, dest, mood) {
+  const M = {
+    light: { ch: [[261.63, 329.63, 392], [293.66, 349.23, 440], [329.63, 392, 493.88], [349.23, 440, 523.25]], bpm: 118, lead: 'triangle', bass: 1 },
+    tension: { ch: [[220, 261.63, 329.63], [220, 261.63, 349.23], [207.65, 246.94, 329.63], [220, 261.63, 329.63]], bpm: 100, lead: 'sawtooth', bass: 1, pulse: 1 },
+    bright: { ch: [[293.66, 369.99, 440], [329.63, 415.3, 493.88], [369.99, 440, 554.37], [440, 554.37, 659.25]], bpm: 126, lead: 'square', bass: 1 },
+  }[mood] || {};
+  const st = 60 / (M.bpm || 110) / 2;
+  for (let k = 0, t = t0; t < t0 + dur - .05; k++, t += st) {
+    const c = M.ch[Math.floor(k / 8) % 4], b = k % 8;
+    if (b === 0 || b === 4) tone('sine', c[0] / 2, 0, t, st * 1.6, .16, dest, .01);
+    if (M.pulse) tone('sine', 55, 40, t, .12, b % 2 ? .05 : .12, dest);
+    else if (b === 0 || b === 4) tone('sine', 110, 45, t, .14, .25, dest);
+    if (b === 2 || b === 6) noiseHit(t, .06, .05, 'bandpass', 1800, 1, 0, dest);
+    noiseHit(t, .02, .015, 'highpass', 7000, 1, 0, dest);
+    tone(M.lead, c[[0, 1, 2, 1, 2, 1, 0, 2][b]] * 2, 0, t, st * .9, M.lead === 'triangle' ? .05 : .018, dest, .004);
+  }
+}
+const _runBeat3 = runBeat;
+runBeat = function (i, t) { SCENE.curLine = i; SCENE.beatT = t; _runBeat3(i, t); };
+// întârzierea (în secunde, de la începutul replicii) la care se rostește cuvântul k din replica curentă
+sc.w = (k, def = 0) => { const L = SCENE.capWords && SCENE.capWords[SCENE.curLine]; if (!L || !L[k]) return def; return Math.max(0, L[k].t - (SCENE.lineStart[SCENE.curLine] ?? L[0].t)); };
+Object.assign(SFX, {
+  bighit: t => { tone('sine', 70, 24, t, 1.4, 1); noiseHit(t, .6, .6, 'lowpass', 900); noiseHit(t, .08, .4, 'highpass', 2500); tone('square', 110, 55, t, .3, .08); },
+  stampbig: t => { tone('sine', 85, 38, t, .35, 1); noiseHit(t, .1, .55, 'bandpass', 1100, 1.2); noiseHit(t + .01, .25, .12, 'highpass', 5000); },
+  blip: t => { tone('square', 1320, 1760, t, .05, .05); },
+  jetwhoosh: t => { noiseHit(t, 1.4, .3, 'bandpass', 400, 1, 3000, panner(t, -.9, .9, 1.4), .3); tone('sawtooth', 90, 160, t, 1.3, .05, fxBus, .3); },
+});
+for (const k of ['bighit', 'stampbig', 'blip', 'jetwhoosh']) { const f = SFX[k]; SFX[k] = t => { if (OFF) window.SFX_LOG.push({ sfx: k, t: +(t - .01).toFixed(2) }); return f(t); }; }
+const _fv2 = fireVisual;
+fireVisual = function (name) { if (name === 'bighit') { S.flash = 1; S.shake = Math.max(S.shake, 1.1); S.bump = Math.max(S.bump, 3); return; } if (name === 'stampbig') { S.shake = Math.max(S.shake, .6); S.bump = Math.max(S.bump, 2); return; } _fv2(name); };
+const _fire3 = fire;
+fire = function (name) { if (name === 'bighit' || name === 'stampbig') { if (actx && SFX[name]) SFX[name](aNow()); fireVisual(name); return; } _fire3(name); };
+
+// subtitrări karaoke: max. 4 cuvinte, cuvântul rostit galben + mărit, cuvintele-cheie verzi
+const _dc3 = drawCaption;
+drawCaption = function (t) {
+  const E2 = curEP();
+  if (!(E2 && E2.karaoke && SCENE.capWords && OFF)) return _dc3(t);
+  const now = OFF.t; let li = -1;
+  SCENE.capWords.forEach((L, i) => { if (L && L.length && L[0].t - .05 <= now) li = i; });
+  if (li < 0) return; const L = SCENE.capWords[li], last = L[L.length - 1];
+  const nextStart = SCENE.capWords[li + 1] && SCENE.capWords[li + 1][0] ? SCENE.capWords[li + 1][0].t : 1e9;
+  if (now > last.t + 1.6 && now < nextStart) return;
+  // grupuri de max. 4 cuvinte (fără grup de un singur cuvânt la final)
+  const G = []; for (let k = 0; k < L.length; k += 4) G.push([k, Math.min(L.length, k + 4)]);
+  if (G.length > 1 && G[G.length - 1][1] - G[G.length - 1][0] === 1) { G[G.length - 2][1]--; G[G.length - 1][0]--; }
+  let cur = 0; L.forEach((w, k) => { if (w.t <= now) cur = k; });
+  const g = G.find(([a, b]) => cur >= a && cur < b) || G[0];
+  const words = L.slice(g[0], g[1]).map(w => ({ ...w, W: up(w.w) }));
+  let size = 96; ctx.font = `${size}px ${CAP}`;
+  const sp = () => size * .3; let wid = words.reduce((a, w) => a + ctx.measureText(w.W).width, 0) + sp() * (words.length - 1);
+  if (wid > 960) { size = Math.max(60, Math.floor(size * 960 / wid)); ctx.font = `${size}px ${CAP}`; wid = words.reduce((a, w) => a + ctx.measureText(w.W).width, 0) + sp() * (words.length - 1); }
+  const yc = E2.capY || 985, gk = clamp((now - L[g[0]].t) * 8, 0, 1);
+  ctx.save(); ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  let x = 540 - wid / 2;
+  words.forEach((w, j) => {
+    const ww = ctx.measureText(w.W).width, k = g[0] + j, spoken = w.t <= now, isCur = k === cur && spoken;
+    const pop = isCur ? 1 + .18 * Math.exp(-(now - w.t) * 9) : 1, a = spoken ? 1 : .9;
+    ctx.save(); ctx.globalAlpha = a * (.4 + .6 * gk); ctx.translate(x + ww / 2, yc); ctx.scale(pop, pop);
+    ctx.lineWidth = size * .2; ctx.strokeStyle = INK; ctx.strokeText(w.W, -ww / 2, 0);
+    ctx.fillStyle = isCur ? '#FFD23F' : (w.hl ? '#1FA34A' : '#fff'); ctx.fillText(w.W, -ww / 2, 0);
+    ctx.restore(); x += ww + sp();
+  });
+  ctx.restore();
+  // cuvânt-cheie: punch zoom + sunet scurt
+  if (L[cur].hl && SCENE.lastHl !== li + ':' + cur && now - L[cur].t < .1) { SCENE.lastHl = li + ':' + cur; S.bump = Math.max(S.bump, 2.7); if (actx && E2.fmt === 'v2') SFX.thump(aNow()); }
+};
+// fără antet în primele secunde (cadrul 0 curat); zoom lent mai puternic în v2
+const _dh3 = drawHeader;
+drawHeader = function () { const E2 = curEP(); if (E2 && E2.cleanStart && OFF && OFF.t < (E2.hookDur || 2.4) + .3) { const k = clamp(OFF.t / SCENE.total, 0, 1); ctx.fillStyle = 'rgba(29,18,32,.35)'; ctx.fillRect(0, 0, 1080, 12); ctx.fillStyle = YEL; ctx.fillRect(0, 0, 1080 * k, 12); return; } _dh3(); };
+// buclă: ultimele 0,35 s se topesc în cadrul 0
+const _offFrame = window.offlineFrame;
+window.offlineFrame = (i, q = .92) => {
+  const E2 = curEP(), t = i / OFF.fps;
+  if (!(E2 && E2.loop)) return _offFrame(i, q);
+  OFF.t = t; OFF.frame = i; update(t, 1 / OFF.fps); render(t);
+  if (i === 0) { const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; c.getContext('2d').drawImage(cv, 0, 0); SCENE.snap0 = c; }
+  else if (SCENE.snap0 && t > SCENE.total - .35) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = clamp((t - (SCENE.total - .35)) / .35, 0, 1); ctx.drawImage(SCENE.snap0, 0, 0); ctx.restore(); }
+  return cv.toDataURL('image/jpeg', q);
+};
+// titlul-hook vizibil din cadrul 0 (fără animație de intrare pe prima linie)
+const _hook0 = drawHookTitle;
+drawHookTitle = function (t) { const E2 = curEP(); if (E2 && E2.hookFrame0) return _hook0(t + .75); return _hook0(t); };
+
+/* --- „Coandă și primul avion cu reacție” --- */
+function drawCoandaPlane(t, o) {
+  ctx.save();
+  if (o.crash) { const k = clamp(((t - (o._c ?? (o._c = t))) - (o.crashAt || 0)) / .9, 0, 1); ctx.translate(k * 160, k * k * 260); ctx.rotate(k * .55); }
+  else if (o.fly) { ctx.translate(0, Math.sin(t * 3) * 14); ctx.rotate(Math.sin(t * 2) * .03); }
+  // aripi și montanți
+  ctx.strokeStyle = OUT; ctx.lineWidth = 7; for (const x of [-60, 80]) seg(x, -150, x, -60);
+  rr(-200, -175, 420, 30, 12); stroke8('#e9d3a8', 7);
+  rr(-140, 10, 300, 24, 10); stroke8('#e9d3a8', 6);
+  // fuselaj
+  ctx.beginPath(); ctx.moveTo(250, -95); ctx.quadraticCurveTo(80, -125, -300, -55); ctx.lineTo(-310, -30); ctx.quadraticCurveTo(80, 10, 250, -5); ctx.closePath(); stroke8('#c98a52', 8);
+  ctx.strokeStyle = 'rgba(59,38,32,.35)'; ctx.lineWidth = 4; for (let x = -240; x < 220; x += 60) seg(x, -90 + (x + 240) * .03, x, -12);
+  // coadă
+  ctx.beginPath(); ctx.moveTo(-270, -55); ctx.lineTo(-330, -150); ctx.lineTo(-300, -45); ctx.closePath(); stroke8('#e9d3a8', 6); rr(-345, -48, 110, 18, 8); stroke8('#e9d3a8', 5);
+  // turbina din față (ventilator în carenă)
+  ell(262, -50, 34, 72); stroke8('#8a8f99', 8); ell(262, -50, 22, 56); ctx.fillStyle = '#2b2f3a'; ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.ellipse(262, -50, 22, 56, 0, 0, TAU); ctx.clip(); ctx.strokeStyle = '#cfd6e0'; ctx.lineWidth = 6; for (let k = 0; k < 8; k++) { const g = k / 8 * TAU + t * (o.spin ?? 14); seg(262, -50, 262 + Math.cos(g) * 22, -50 + Math.sin(g) * 56); } ctx.restore();
+  // roți
+  ctx.strokeStyle = OUT; ctx.lineWidth = 6; seg(40, 30, 20, 80); seg(120, 30, 140, 80); wheel(20, 92, 22, t, o.fly ? 0 : 0); wheel(140, 92, 22, t, 0);
+  if (o.fly) for (let i = 0; i < 5; i++) { const k = (t * 1.5 + i / 5) % 1; ctx.strokeStyle = `rgba(255,255,255,${.7 * (1 - k)})`; ctx.lineWidth = 8; seg(-360 - k * 400, -120 + i * 40, -300 - k * 400, -120 + i * 40); }
+  if (o.fire || o.crash) drawFlames(t, -60, -110, 1.3);
+  ctx.restore();
+}
+function drawFlames(t, x, y, s) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  for (let i = 0; i < 7; i++) { const fx = (i - 3) * 34, h = 90 + Math.sin(t * 13 + i * 1.7) * 30 + (i % 2) * 30; ctx.beginPath(); ctx.moveTo(fx - 26, 0); ctx.quadraticCurveTo(fx - 20, -h * .6, fx, -h); ctx.quadraticCurveTo(fx + 20, -h * .6, fx + 26, 0); ctx.closePath(); ctx.fillStyle = i % 2 ? '#ff8a3d' : '#ffd23f'; ctx.fill(); ctx.strokeStyle = '#e5322d'; ctx.lineWidth = 4; ctx.stroke(); }
+  for (let i = 0; i < 4; i++) { const k = (t * .7 + i / 4) % 1; ctx.fillStyle = `rgba(60,60,60,${.45 * (1 - k)})`; circ(Math.sin(i * 2 + t) * 30, -120 - k * 260, 30 + k * 50); ctx.fill(); }
+  ctx.restore();
+}
+Object.assign(E, {
+  coandaplane(e, a, t) { if (e.o.flip) ctx.scale(-1, 1); drawCoandaPlane(t, e.o); },
+  flames(e, a, t) { drawFlames(t, 0, 0, 1); },
+  salon(e, a, t) {
+    ctx.fillStyle = '#e9f1f7'; ctx.fillRect(-700, -1200, 1400, 1300);
+    ctx.strokeStyle = '#7a8da0'; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(0, -300, 640, Math.PI, TAU); ctx.stroke();
+    ctx.lineWidth = 5; for (let k = 1; k < 10; k++) { const g = Math.PI + k / 10 * Math.PI; seg(0, -300, Math.cos(g) * 640, -300 + Math.sin(g) * 640); } for (const r of [220, 430]) { ctx.beginPath(); ctx.arc(0, -300, r, Math.PI, TAU); ctx.stroke(); }
+    for (const x of [-600, -300, 300, 600]) { rr(x - 16, -300, 32, 400, 6); stroke8('#5f7387', 5); }
+    rr(-700, 90, 1400, 40, 6); stroke8('#c9b18a', 6);
+    if (e.o.banner) drawTag(e.o.banner, 0, -860, 54, 'albastru', -.02, 'center', 800);
+  },
+  turbine(e, a, t) {
+    circ(0, 0, 230); stroke8('#8a8f99', 10); circ(0, 0, 190); ctx.fillStyle = '#2b2f3a'; ctx.fill();
+    ctx.save(); ctx.strokeStyle = '#cfd6e0'; ctx.lineWidth = 18; ctx.lineCap = 'round'; for (let k = 0; k < 10; k++) { const g = k / 10 * TAU + t * 9; ctx.beginPath(); ctx.moveTo(Math.cos(g) * 40, Math.sin(g) * 40); ctx.quadraticCurveTo(Math.cos(g + .4) * 120, Math.sin(g + .4) * 120, Math.cos(g + .25) * 180, Math.sin(g + .25) * 180); ctx.stroke(); } ctx.restore();
+    circ(0, 0, 44); stroke8('#e0b13a', 6);
+    if (e.o.motor) { rr(-150, 270, 300, 130, 16); stroke8('#5a6472', 7); bigText('MOTOR 50 CP', 0, 335, 40, '#fff', 270, 8); ctx.strokeStyle = OUT; ctx.lineWidth = 10; seg(0, 270, 0, 230); }
+    if (e.o.air) for (let i = 0; i < 6; i++) { const k = (t * 1.6 + i / 6) % 1, y = -150 + i * 60; ctx.strokeStyle = `rgba(120,200,255,${.8 * Math.sin(k * Math.PI)})`; ctx.lineWidth = 10; seg(-420 + k * 200, y, -300 + k * 200, y); seg(260 + k * 200, y, 380 + k * 200, y); }
+  },
+  hairdryer(e, a, t) {
+    ctx.rotate(-.15 + Math.sin(t * 10) * .02);
+    rr(-210, -90, 330, 180, 90); stroke8('#f48fb1', 9); rr(80, -70, 130, 140, 30); stroke8('#e57399', 8); rr(-120, 60, 90, 230, 30); stroke8('#f48fb1', 8);
+    ell(212, 0, 20, 64); ctx.fillStyle = '#2b2f3a'; ctx.fill();
+    for (let i = 0; i < 5; i++) { const k = (t * 2 + i / 5) % 1; ctx.strokeStyle = `rgba(120,200,255,${.9 * (1 - k)})`; ctx.lineWidth = 10; seg(250 + k * 260, -60 + i * 30, 330 + k * 260, -60 + i * 30); }
+  },
+  papers(e, a, t) {
+    for (let i = 0; i < 3; i++) { ctx.save(); ctx.translate(-220 + i * 220, i % 2 ? 30 : 0); ctx.rotate((i - 1) * .12); rr(-150, -210, 300, 420, 8); stroke8('#f4f0e6', 6); ctx.font = `700 30px Georgia, serif`; ctx.textAlign = 'center'; ctx.fillStyle = OUT; ctx.fillText(['LE FIGARO', 'LE MATIN', 'L\'AÉRO'][i], 0, -160); ctx.fillStyle = 'rgba(59,38,32,.45)'; for (let y = -120; y < 180; y += 26) ctx.fillRect(-120, y, y % 52 ? 240 : 160, 10); ctx.font = `600 22px Georgia, serif`; ctx.fillStyle = '#7a1f2a'; ctx.fillText('DÉC. 1910', 0, 190); ctx.restore(); }
+    const sx = Math.sin(t * 1.8) * 260; ctx.save(); ctx.translate(sx, -40); ctx.strokeStyle = OUT; ctx.lineWidth = 16; seg(70, 70, 150, 150); circ(0, 0, 100); ctx.fillStyle = 'rgba(200,235,255,.35)'; ctx.fill(); ctx.lineWidth = 12; ctx.stroke(); ctx.restore();
+  },
+  jet39(e, a, t) {
+    ctx.translate(0, Math.sin(t * 3) * 10);
+    ctx.beginPath(); ctx.moveTo(300, -40); ctx.quadraticCurveTo(250, -100, 60, -100); ctx.lineTo(-300, -70); ctx.lineTo(-320, -40); ctx.lineTo(60, 0); ctx.quadraticCurveTo(250, 10, 300, -40); ctx.closePath(); stroke8('#9aa5b1', 8);
+    ell(300, -40, 16, 34); ctx.fillStyle = '#2b2f3a'; ctx.fill(); ell(120, -95, 50, 22); stroke8('#cfe8f0', 5);
+    ctx.beginPath(); ctx.moveTo(40, -100); ctx.lineTo(-80, -100); ctx.lineTo(-40, -150); ctx.lineTo(60, -150); ctx.closePath(); stroke8('#b8c2cc', 6);
+    ctx.beginPath(); ctx.moveTo(-280, -70); ctx.lineTo(-330, -160); ctx.lineTo(-300, -70); ctx.closePath(); stroke8('#b8c2cc', 6);
+    for (let i = 0; i < 4; i++) { const k = (t * 2 + i / 4) % 1; ctx.fillStyle = `rgba(255,170,60,${.7 * (1 - k)})`; circ(-330 - k * 180, -50, 18 + k * 20); ctx.fill(); }
+    if (e.o.label) drawTag(e.o.label, 0, 90, 40, 'negru', 0);
+  },
+  mythstamp(e, a, t) {
+    const k = e.inA === 'none' ? 1 : easeOutBack(clamp(a / .25, 0, 1)), j = Math.sin(t * 6) * .04;
+    ctx.save(); ctx.scale(k, k); ctx.rotate(-.06 + j);
+    drawTag('ADEVĂRAT', -170, -10, e.o.size || 74, 'verde', -.05, 'center', 600);
+    bigText('SAU', 0, 80, 54, '#fff', 300, 10);
+    drawTag('FALS?', 200, 150, e.o.size || 74, 'rosu', .06, 'center', 500);
+    ctx.restore();
+  },
+  verdict(e, a, t) {
+    const k = clamp(a / .16, 0, 1), sc = lerp(3, 1, easeOut(k));
+    ctx.save(); ctx.scale(sc, sc); ctx.rotate(-.12); ctx.globalAlpha *= k;
+    const col = e.o.good ? '#1FA34A' : '#E5322D'; ctx.strokeStyle = col; ctx.lineWidth = 22; rr(-330, -120, 660, 240, 26); ctx.stroke(); ctx.lineWidth = 8; rr(-300, -92, 600, 184, 16); ctx.stroke();
+    ctx.font = `${e.o.size || 150}px ${CAP}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = col; ctx.fillText(up(e.o.text || 'FALS'), 0, 8);
+    ctx.restore();
+  },
+  coandafx(e, a, t) {
+    ctx.beginPath(); ctx.arc(0, 0, 200, Math.PI * .9, Math.PI * 2.1); ctx.lineWidth = 60; ctx.strokeStyle = OUT; ctx.stroke(); ctx.lineWidth = 46; ctx.strokeStyle = '#cfd6e0'; ctx.stroke();
+    for (let i = 0; i < 4; i++) { const r = 245 + i * 34; ctx.setLineDash([30, 22]); ctx.lineDashOffset = -t * 160; ctx.strokeStyle = 'rgba(42,123,216,.85)'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(-520, -r * .2); ctx.lineTo(-r * Math.cos(.35), -r * Math.sin(.35)); ctx.arc(0, 0, r, Math.PI + .35, Math.PI * 2.05); ctx.stroke(); }
+    ctx.setLineDash([]); if (e.o.label) drawTag(e.o.label, 0, 330, 46, 'verde', 0);
+  },
+});
