@@ -1103,3 +1103,143 @@ Object.assign(E, {
   },
   sword(e, a, t) { ctx.rotate(-.5); rr(-10, -420, 20, 380, 6); stroke8('#dfe4ea', 5); rr(-46, -48, 92, 22, 8); stroke8('#e0b13a', 5); rr(-14, -30, 28, 130, 10); stroke8('#2b2b2b', 5); ctx.strokeStyle = '#e0b13a'; ctx.lineWidth = 3; for (let y = -20; y < 90; y += 18) seg(-12, y, 12, y + 10); },
 });
+
+
+/* =========================================================
+   FORMATUL „v2” (clipuri scurte, ritm de TikTok): titlu-hook pe ecran din primul cadru,
+   bară de progres, tranziție cu whoosh la fiecare replică, lovitură sonoră pe cuvintele-cheie,
+   întrebare pentru comentarii la final. Se activează cu fmt: 'v2' în episod.
+   ========================================================= */
+const curEP = () => { const ep = S.ep || S.preview; return ep && EPISODES[ep.scene]; };
+const isV2 = () => { const E2 = curEP(); return !!(E2 && E2.fmt === 'v2'); };
+Object.assign(SFX, {
+  thump: t => { tone('sine', 140, 55, t, .14, .32); noiseHit(t, .03, .06, 'highpass', 5000); },
+  swish: t => { const d = Math.random() < .5 ? 1 : -1; noiseHit(t, .22, .22, 'bandpass', 500, 1.2, 5200, panner(t, -.7 * d, .7 * d, .25), .06); tone('sine', 220, 90, t + .12, .18, .12); },
+});
+window.onKeyword = () => { if (isV2() && PB && actx) SFX.thump(aNow()); };
+// tranziție la fiecare replică
+const _runBeat2 = runBeat;
+runBeat = function (i, t) {
+  _runBeat2(i, t);
+  if (!isV2() || !PB) return;
+  SCENE.trans = { t, k: i };
+  if (i > 0) { S.bump = Math.max(S.bump, 2.6); if (actx) SFX.swish(aNow()); }
+  else if (actx) { SFX.impact(aNow()); S.shake = Math.max(S.shake, .5); }
+};
+const _offStart3 = window.offlineStart;
+window.offlineStart = cfg => { const n = _offStart3(cfg); SCENE.total = cfg.total; SCENE.trans = null; return n; };
+function drawTransition(t) {
+  const T = SCENE.trans; if (!T || T.k === 0) return; const a = (t - T.t) / .26; if (a < 0 || a > 1) return;
+  const cols = ['#ffc927', '#f6a5b8', '#3d8bfd', '#e5484d'], c = cols[T.k % 4];
+  ctx.save(); ctx.fillStyle = c; ctx.globalAlpha = .92;
+  const x = lerp(-1500, 1500, easeInOut(a)) * (T.k % 2 ? 1 : -1);
+  ctx.translate(540 + x, 960); ctx.rotate(-.35); ctx.fillRect(-260, -1600, 520, 3200); ctx.fillStyle = INK; ctx.fillRect(-290, -1600, 30, 3200); ctx.fillRect(260, -1600, 30, 3200);
+  ctx.restore();
+}
+function drawHookTitle(t) {
+  const E2 = curEP(); if (!E2 || !E2.hook) return; const dur = E2.hookDur || 2.4; if (t > dur + .3) return;
+  const out = clamp((t - dur) / .3, 0, 1); let y = E2.hookY || 330;
+  E2.hook.forEach(([text, col, size, rot], i) => {
+    const a = clamp((t - .05 - i * .18) / .22, 0, 1); if (a <= 0) return;
+    const T = up(text), sz = fitFont(T, `$px ${CAP}`, size, 980), k = lerp(2.2, 1, easeOut(a)) * (1 - out * .3);
+    ctx.save(); ctx.globalAlpha = a * (1 - out); ctx.translate(540, y + sz * .5); ctx.rotate(rot || 0); ctx.scale(k, k);
+    ctx.font = `${sz}px ${CAP}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillText(T, 8, 12);
+    ctx.lineWidth = sz * .26; ctx.strokeStyle = INK; ctx.strokeText(T, 0, 0);
+    ctx.fillStyle = col; ctx.fillText(T, 0, 0); ctx.restore();
+    y += sz * 1.02;
+  });
+}
+function drawCTA(t) {
+  const E2 = curEP(); if (!E2 || !E2.cta || !SCENE.total) return; const t0 = SCENE.total - (E2.ctaDur || 2.6); if (t < t0) return;
+  const a = clamp((t - t0) / .3, 0, 1);
+  ctx.save(); ctx.fillStyle = `rgba(29,18,32,${.55 * a})`; ctx.fillRect(-300, -300, 1700, 2600); ctx.restore();
+  ctx.save(); ctx.translate(540, 520); const k = easeOutBack(a); ctx.scale(k, k);
+  rr(-470, -190, 940, 380, 40); stroke8('#fff', 10);
+  ctx.beginPath(); ctx.moveTo(300, 180); ctx.lineTo(420, 300); ctx.lineTo(220, 186); ctx.closePath(); stroke8('#fff', 10); ctx.fillStyle = '#fff'; ctx.fillRect(210, 170, 110, 22);
+  drawTag('💬 SCRIE ÎN COMENTARII', 0, -120, 46, 'roz', -.02, 'center', 820);
+  const L = fitWrap(up(E2.cta), `$px ${CAP}`, 74, 860, 3, 40);
+  L.lines.forEach((ln, i) => bigText(ln, 0, 0 + (i - (L.lines.length - 1) / 2) * L.size * 1.1 + 30, L.size, RED, 860, 12));
+  ctx.restore();
+  // săgeată spre butonul de comentarii (dreapta)
+  const b = Math.sin(t * 9) * 16; ctx.save(); ctx.translate(900 + b, 1180); ctx.globalAlpha = a; ctx.rotate(.5);
+  ctx.beginPath(); ctx.moveTo(-90, -30); ctx.lineTo(30, -30); ctx.lineTo(30, -70); ctx.lineTo(110, 0); ctx.lineTo(30, 70); ctx.lineTo(30, 30); ctx.lineTo(-90, 30); ctx.closePath(); stroke8(YEL, 8); ctx.restore();
+}
+const _dpl2 = drawPropLayer;
+drawPropLayer = function (t) { _dpl2(t); if (isV2()) { drawHookTitle(t); drawTransition(t); } };
+const _dc2 = drawCaption;
+drawCaption = function (t) { const E2 = curEP(); if (isV2() && E2.cta && SCENE.total && OFF && OFF.t > SCENE.total - (E2.ctaDur || 2.6)) return; _dc2(t); };
+const _dh2 = drawHeader;
+drawHeader = function () {
+  _dh2();
+  if (!isV2() || !SCENE.total || !OFF) return;
+  const k = clamp(OFF.t / SCENE.total, 0, 1);
+  ctx.fillStyle = 'rgba(29,18,32,.35)'; ctx.fillRect(0, 0, 1080, 12); ctx.fillStyle = YEL; ctx.fillRect(0, 0, 1080 * k, 12);
+  drawCTA(OFF.t);
+};
+
+/* --- „Epidemia de dans” --- */
+const PERSON_MED = {
+  troffea: { coat: '#b5523b', pants: '#b5523b', hat: 'scarf', hair: '#7a4a2a', dress: 1 },
+  med1: { coat: '#5a7a3a', pants: '#5a7a3a', hat: 'scarf', hair: '#5a3a24', dress: 1 },
+  med2: { coat: '#3d5a8a', pants: '#4a4a4a', hat: 'cap', hair: '#6b4226', beard: 1 },
+  med3: { coat: '#8a6a3a', pants: '#3a3a3a', hat: 'none', hair: '#a0612e', must: 'small' },
+  doctor: { coat: '#1d1d1d', pants: '#1d1d1d', hat: 'top', hair: '#9a9a9a', beard: 2, glasses: 1 },
+};
+Object.assign(PERSON, PERSON_MED);
+const _drawPerson0 = drawPerson;
+drawPerson = function (o, t) {
+  const P = PERSON[o.kind] || {};
+  if (o.dance) {
+    const ph = t * 7 + (o.seed || 0), poses = ['wave', 'shrug', 'point', 'hips'];
+    o = { ...o, pose: poses[Math.floor(ph / 3) % 4], mood: o.mood || 'shock', talk: false };
+    ctx.translate(Math.sin(ph) * 24, -Math.abs(Math.sin(ph)) * 34); ctx.rotate(Math.sin(ph * .5) * .14);
+  }
+  _drawPerson0(o, t);
+  if (P.hat === 'scarf') { const hy = -362; ctx.beginPath(); ctx.moveTo(-80, hy + 10); ctx.quadraticCurveTo(-90, hy - 100, 0, hy - 96); ctx.quadraticCurveTo(90, hy - 100, 80, hy + 10); ctx.lineTo(70, hy + 40); ctx.quadraticCurveTo(40, hy - 50, 0, hy - 52); ctx.quadraticCurveTo(-40, hy - 50, -70, hy + 40); ctx.closePath(); stroke8('#f2efe9', 6); }
+};
+Object.assign(E, {
+  dancers(e, a, t) {
+    const n = e.o.n || 5, r = seeded(e.o.seed || 9), K = ['med1', 'med2', 'med3', 'troffea', 'med2', 'med1', 'med3'];
+    const P = [...Array(n)].map((_, i) => ({ x: (r() - .5) * (e.o.w || 800), y: (r() - .5) * (e.o.h || 120), s: .68 + r() * .2, k: K[i % K.length], d: i * .12, sd: r() * 9 }));
+    P.sort((p, q) => p.y - q.y);
+    for (const p of P) { const k = easeOutBack(clamp((a - p.d) / .3, 0, 1)); if (k <= 0) continue; ctx.save(); ctx.translate(p.x, p.y); ctx.scale(p.s * k, p.s * k); drawPerson({ kind: p.k, dance: 1, seed: p.sd, x: p.x }, t); ctx.restore(); }
+  },
+  town(e, a, t) {
+    const H = [[-480, 300, '#e9d8b4'], [-280, 360, '#f2c9a0'], [-80, 280, '#e8e0cc'], [120, 340, '#f0d0b0'], [320, 300, '#e9d8b4']];
+    // catedrala
+    rr(-60, -760, 120, 520, 6); stroke8('#c98a7a', 7); ctx.beginPath(); ctx.moveTo(-60, -760); ctx.lineTo(0, -980); ctx.lineTo(60, -760); ctx.closePath(); stroke8('#b5705f', 7);
+    for (const [x, h, c] of H) { rr(x, -h, 180, h, 4); stroke8(c, 7); ctx.beginPath(); ctx.moveTo(x - 14, -h); ctx.lineTo(x + 90, -h - 120); ctx.lineTo(x + 194, -h); ctx.closePath(); stroke8('#9a4a3a', 7); ctx.strokeStyle = '#6b4a35'; ctx.lineWidth = 7; seg(x, -h * .55, x + 180, -h * .55); seg(x + 90, -h, x + 90, 0); seg(x, -h, x + 90, -h * .55); seg(x + 180, -h, x + 90, -h * .55); for (const wx of [x + 30, x + 120]) { rr(wx, -h + 30, 34, 44, 6); ctx.fillStyle = '#4a3a4a'; ctx.fill(); } }
+    rr(-560, 0, 1120, 40, 8); stroke8('#b9b0a2', 6);
+  },
+  stage(e, a, t) { rr(-420, -80, 840, 80, 8); stroke8('#b07a45', 8); ctx.strokeStyle = '#7a4f2a'; ctx.lineWidth = 5; for (let x = -380; x < 420; x += 70) seg(x, -80, x, 0); for (const x of [-380, 380]) { rr(x - 14, 0, 28, 120, 6); stroke8('#7a4f2a', 5); } },
+  party(e, a, t) {
+    const C = ['rgba(255,80,160,.2)', 'rgba(80,200,255,.2)', 'rgba(255,220,60,.2)', 'rgba(140,255,120,.18)'];
+    for (let i = 0; i < 4; i++) { const g = Math.sin(t * (1.6 + i * .3) + i * 2) * .7; ctx.save(); ctx.rotate(g); ctx.fillStyle = C[i]; ctx.beginPath(); ctx.moveTo(-30, -700); ctx.lineTo(30, -700); ctx.lineTo(260, 700); ctx.lineTo(-260, 700); ctx.closePath(); ctx.fill(); ctx.restore(); }
+    ctx.save(); ctx.translate(0, -640); ctx.strokeStyle = OUT; ctx.lineWidth = 6; seg(0, -200, 0, -80); circ(0, 0, 80); stroke8('#cfd6e0', 6); ctx.fillStyle = 'rgba(255,255,255,.8)'; for (let i = 0; i < 12; i++) { const g = i / 12 * TAU + t * 2; ctx.fillRect(Math.cos(g) * 50 - 8, Math.sin(g) * 50 - 8, 16, 16); } ctx.restore();
+  },
+});
+function medievalBed(t0, total, dest) {
+  // jig medieval: tobă + tamburină + fluier, 6/8
+  const N = [293.66, 329.63, 349.23, 392, 440, 523.25, 587.33], st = 60 / 138 / 3;
+  const MEL = [0, 2, 4, 5, 4, 2, 4, 6, 5, 4, 2, 1, 0, 2, 4, 2, 1, 0];
+  for (let k = 0, t = t0 + .3; t < t0 + total - .4; k++, t += st) {
+    const b = k % 6;
+    if (b === 0) { tone('sine', 120, 50, t, .2, .45, dest); }
+    if (b === 3) noiseHit(t, .1, .1, 'bandpass', 900, 1, 0, dest);
+    noiseHit(t, .04, b % 3 === 0 ? .05 : .025, 'highpass', 7000, 1, 0, dest);
+    if (k % 2 === 0) tone('triangle', N[MEL[(k / 2) % MEL.length]] * 2, 0, t, st * 1.8, .05, dest, .01);
+    if (b === 0) tone('triangle', N[MEL[(k / 2) % MEL.length] % 3] / 2, 0, t, st * 5, .08, dest, .01);
+  }
+}
+const _offStart4 = window.offlineStart;
+window.offlineStart = cfg => {
+  const n = _offStart4(cfg), E2 = S.ep && EPISODES[S.ep.scene];
+  if (E2 && E2.music === 'medieval') {
+    const lvl = E2.musicLevel || .3, g = actx.createGain(); g.gain.value = lvl; g.connect(fxBus);
+    medievalBed(.05, cfg.total + .5, g);
+    cfg.env.forEach((e, f) => { if (f % 2 === 0) g.gain.setTargetAtTime(lvl * (1 - .5 * Math.min(1, e * 1.5)), f / cfg.fps, .08); });
+    g.gain.setTargetAtTime(.0001, cfg.total - .3, .3);
+  }
+  return n;
+};

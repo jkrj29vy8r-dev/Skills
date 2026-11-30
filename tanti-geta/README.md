@@ -230,3 +230,19 @@ Fiecare se termină cu „Eu sunt Tanti Geta” și „Data viitoare:” cu epis
 
 Opțiuni de episod: `night: true` (începe noaptea), `music: 'spooky'` (muzică de groază sub voce, cu ducking), `animIntro: true` (prima scenă se animă, nu apare gata făcută).
 Elemente noi: `bran`, `poenari`, `counter`, `book`, `romania` (cu `pins`, `x2`), `bats`, `bat`, `heart` (`casket`), `barrier`, `fridge`, `bloc`, persoane `count`, `vlad`, `stoker`, `queen`, `paznic`. Checklist-ul acceptă `cross: [0, 2]` și `crossText`.
+
+## Formatul scurt „v2” (de la „Epidemia de dans”)
+
+Pentru clipuri de ~40 s, cu ritm de TikTok. În episod: `fmt: 'v2'`, plus:
+
+| Opțiune | Ce face |
+|---|---|
+| `hook: [[text, culoare, mărime, rotație], …]` | titlu mare pe ecran din primul cadru (~2,4 s) |
+| `cta: 'întrebare'` | la final: balon „Scrie în comentarii” + săgeată spre butonul de comentarii |
+| `rate: 1.08` | vocea puțin accelerată (fără să schimbe tonul), fără generare nouă |
+| `tail: 2.8` | cât rămâne după ultima replică (pentru întrebarea de la final) |
+| `music: 'medieval'` | muzici noi: `medieval`, pe lângă `spooky`, `taiko`, `baroc` |
+
+Automat în v2: bară de progres sus, tranziție colorată + whoosh la fiecare replică, lovitură sonoră pe cuvintele-cheie (galbene), impact la început.
+Clipurile vechi nu se schimbă (efectele v2 pornesc doar cu `fmt: 'v2'`).
+Elemente noi: `dancers`, `town`, `stage`, `party`, persoane `troffea`, `doctor`, `med1–3`, `dance: 1` pe orice persoană.

@@ -900,7 +900,7 @@ function drawCaption(t) {
     }
   });
   ctx.restore();
-  if (hlVis > S.hlSeen) { S.hlSeen = hlVis; if (PB) S.bump = 1; }
+  if (hlVis > S.hlSeen) { S.hlSeen = hlVis; if (PB) { S.bump = 1; if (window.onKeyword) window.onKeyword(); } }
 }
 function drawParticles() {
   for (const p of S.parts) {

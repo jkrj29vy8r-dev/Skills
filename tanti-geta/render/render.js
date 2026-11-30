@@ -23,7 +23,8 @@ const fs = require('fs'), path = require('path'), os = require('os');
 
 const STUDIO = path.join(__dirname, '..', 'index.html');
 const FPS = 30, SR = 48000;
-const LEAD = .3, GAP = .1, TAIL = 1.8;   // pauze scurte între replici, ca la Gus
+const LEAD = .3, GAP = .1;
+let TAIL = 1.8;   // pauze scurte între replici, ca la Gus
 
 // Vocea lui Tanti Geta: [viteză, ton, volum] pe expresie (espeak-ng + MBROLA ro1)
 const VOICE = {
@@ -110,31 +111,58 @@ function speak(text, expr, tmp, i) {
   await page.waitForTimeout(1000);
 
   let script;
-  if (name.endsWith('.js') && fs.existsSync(name)) { await page.addScriptTag({ path: path.resolve(name) }); script = await page.evaluate(() => PRESETS[LAST_EP]); }
+  if (name.endsWith('.js') && fs.existsSync(name)) {
+    // întâi toate episoadele (o variantă scurtă poate refolosi scenele episodului mare), apoi cel cerut
+    const epDir = path.join(__dirname, '..', 'episodes');
+    for (const f of fs.readdirSync(epDir).filter(f => f.endsWith('.js'))) await page.addScriptTag({ path: path.join(epDir, f) });
+    await page.addScriptTag({ path: path.resolve(name) }); script = await page.evaluate(() => PRESETS[LAST_EP]);
+  }
   else script = fs.existsSync(name) ? fs.readFileSync(name, 'utf8') : await page.evaluate(n => PRESETS[n] || null, name);
   if (!script) {
     console.error(`Nu găsesc episodul „${name}”. Episoade: ${(await page.evaluate(() => Object.keys(PRESETS))).join(' / ')}`);
     process.exit(1);
   }
+  // opțiuni de episod: voice (folderul vocii), keep (ce replici din înregistrare se folosesc), rate (viteza vocii), tail
+  const EPO = await page.evaluate(s => { const m = s.match(/^!episod (.+)$/m), E = m && EPISODES[m[1].trim()]; return E ? { voice: E.voice, keep: E.keep, rate: E.rate, tail: E.tail } : {}; }, script);
+  if (EPO.tail) TAIL = EPO.tail;
   const ep = await page.evaluate(s => { const e = parseScript(s); return { title: e.title, lines: e.lines, items: e.items.map(i => ({ text: i.text, line: i.line, expr: i.expr })) }; }, script);
   const out = path.resolve(pos[1] || `tanti-geta-${ep.title.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'episod'}.mp4`);
 
   // 1. Vocea, replică cu replică
   const lines = ep.lines.map((l, i) => ({ text: clean(l), expr: ep.items.find(it => it.line === i).expr }));
-  const voiceDir = path.join(__dirname, '..', 'voice', slugify(ep.title));
+  const voiceDir = path.join(__dirname, '..', 'voice', EPO.voice || slugify(ep.title));
   const vArg = (args.find(a => a.startsWith('--voice=')) || '').slice(8) || (flags.has('--mbrola') ? 'mbrola' : fs.existsSync(path.join(voiceDir, 'lines.json')) ? 'files' : 'alina');
   const engine = vArg === 'piper' && !fs.existsSync(MODEL) ? 'mbrola' : vArg;
   console.log('Voce:', engine === 'files' ? `fișiere salvate (${voiceDir})` : engine === 'alina' ? 'Microsoft Alina (ro-RO-AlinaNeural)' : engine === 'piper' ? `Piper (${MODEL})` : 'MBROLA ro1');
   // Înregistrare continuă (o singură bucată + momentele de început ale replicilor, din align-voice.py)
   const meta = engine === 'files' ? JSON.parse(fs.readFileSync(path.join(voiceDir, 'lines.json'), 'utf8')) : null;
   let clips, lineStart = [], lineEnd = [], total, voice;
-  if (meta && meta.take && meta.cuts) {
-    if (meta.cuts.length !== ep.lines.length - 1) throw new Error(`lines.json are ${meta.cuts.length} granițe, episodul are nevoie de ${ep.lines.length - 1}. Rulează align-voice.py din nou.`);
-    (meta.lines || []).forEach((l, i) => { if (l.text !== ep.lines[i]) console.warn(`\n⚠ Replica ${i} s-a schimbat față de vocea salvată:\n  voce: ${l.text}\n  acum: ${ep.lines[i]}`); });
-    const raw = sh('ffmpeg', ['-v', 'error', '-i', path.join(voiceDir, meta.take), '-af', `${FILES_FX},aresample=${SR}`, '-ac', '1', '-f', 'f32le', '-']);
+  const rate = EPO.rate || 1;
+  if (meta && meta.take && meta.cuts && EPO.keep) {
+    // variantă scurtă: doar replicile alese din înregistrarea lungă, lipite cap la cap (opțional accelerate)
+    if (EPO.keep.length !== ep.lines.length) throw new Error(`keep are ${EPO.keep.length} replici, episodul are ${ep.lines.length}.`);
+    const raw = sh('ffmpeg', ['-v', 'error', '-i', path.join(voiceDir, meta.take), '-af', `${FILES_FX}${rate !== 1 ? `,atempo=${rate}` : ''},aresample=${SR}`, '-ac', '1', '-f', 'f32le', '-']);
     const take = new Float32Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length)), td = take.length / SR;
     let on = 0; while (on < take.length && Math.abs(take[on]) < .02) on++;
-    const b = [Math.max(0, on / SR - .05), ...meta.cuts, td];
+    const b = [Math.max(0, on / SR - .05), ...meta.cuts.map(c => c / rate), td];
+    const segs = EPO.keep.map((k, i) => {
+      if ((meta.lines[k] || {}).text !== ep.lines[i]) console.warn(`\n⚠ Replica ${i} (din ${k}) diferă de vocea salvată:\n  voce: ${(meta.lines[k] || {}).text}\n  acum: ${ep.lines[i]}`);
+      const s0 = Math.round(b[k] * SR), s1 = Math.round(b[k + 1] * SR), seg = take.slice(s0, s1), f = Math.round(.012 * SR);
+      for (let j = 0; j < f && j < seg.length; j++) { seg[j] *= j / f; seg[seg.length - 1 - j] *= j / f; }
+      return seg;
+    });
+    let cur = LEAD; for (const g of segs) { lineStart.push(cur); cur += g.length / SR; lineEnd.push(cur); cur += .04; }
+    total = lineEnd[lineEnd.length - 1] + TAIL; voice = new Float32Array(Math.ceil(total * SR));
+    segs.forEach((g, i) => voice.set(g, Math.round(lineStart[i] * SR)));
+    clips = ep.lines.map(() => ({}));
+    console.log(`Voce: ${segs.length} replici alese din ${meta.take}${rate !== 1 ? `, viteză ×${rate}` : ''} (${(total - TAIL).toFixed(1)} s)`);
+  } else if (meta && meta.take && meta.cuts) {
+    if (meta.cuts.length !== ep.lines.length - 1) throw new Error(`lines.json are ${meta.cuts.length} granițe, episodul are nevoie de ${ep.lines.length - 1}. Rulează align-voice.py din nou.`);
+    (meta.lines || []).forEach((l, i) => { if (l.text !== ep.lines[i]) console.warn(`\n⚠ Replica ${i} s-a schimbat față de vocea salvată:\n  voce: ${l.text}\n  acum: ${ep.lines[i]}`); });
+    const raw = sh('ffmpeg', ['-v', 'error', '-i', path.join(voiceDir, meta.take), '-af', `${FILES_FX}${rate !== 1 ? `,atempo=${rate}` : ''},aresample=${SR}`, '-ac', '1', '-f', 'f32le', '-']);
+    const take = new Float32Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length)), td = take.length / SR;
+    let on = 0; while (on < take.length && Math.abs(take[on]) < .02) on++;
+    const b = [Math.max(0, on / SR - .05), ...meta.cuts.map(c => c / rate), td];
     for (let i = 0; i < ep.lines.length; i++) { lineStart.push(LEAD + b[i]); lineEnd.push(LEAD + b[i + 1]); }
     total = LEAD + td + TAIL; voice = new Float32Array(Math.ceil(total * SR)); voice.set(take, Math.round(LEAD * SR));
     clips = ep.lines.map(() => ({}));

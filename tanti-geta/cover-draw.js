@@ -41,6 +41,14 @@ const COVERS = {
     geta: { expr: 'socata', pose: 'cheeks', x: 250, y: 2330, s: 1.3, look: { x: 12, y: -4 } },
     sticker: ['NU CREDE!', 'stampila', 800, 1690, .12, 72],
   },
+  'epidemia-de-dans': {
+    bg: ['#e8508a', '#a8235a'], rays: ['rgba(255,255,255,.14)', 'rgba(255,255,255,0)'],
+    series: ['POVEȘTI ABSURDE', '#1'],
+    lines: [['AU DANSAT', YEL, 190, -.04], ['PÂNĂ AU', '#fff', 150, .02], ['MURIT?!', '#fff', 200, -.03]],
+    art: [['party', { x: 700, y: 1500, s: .9, o: {} }], ['dancers', { x: 760, y: 1640, s: 1.05, o: { n: 4, w: 480, h: 60, seed: 3 }, a: 3 }]],
+    geta: { expr: 'socata', pose: 'cheeks', x: 250, y: 2330, s: 1.3, look: { x: 12, y: -4 } },
+    sticker: ['STRASBOURG, 1518', 'negru', 760, 1080, .06, 56],
+  },
 };
 
 function coverTitle(lines, y0) {
